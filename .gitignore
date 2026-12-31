@@ -1,0 +1,14 @@
+node_modules/
+.env
+.DS_Store
+*.log
+
+# Written while the bot runs. These hold player data and server settings.
+data/users.json
+data/economy.json
+data/banks.json
+data/companies.json
+data/market.json
+data/botConfig.json
+data/voiceMasterConfig.json
+data/cache/

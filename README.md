@@ -1,96 +1,74 @@
-# 🧠 Garaad Quiz — Discord Bot
+# Garaad Bot
 
-Bot tartan aqoon (Af-Soomaali) oo ku salaysan **IQ**, **XP**, iyo **dhibcaha tartanka quiz**. Cash / suuq ma jiro — kaliya IQ iyo XP.
+A Discord quiz bot in Somali, with solo games, duels, team games and a coin economy.
 
----
+[Ku akhri Af-Soomaali](README.so.md)
 
-## 🎮 Amarrada ugu muhiimsan
+*Garaad* is Somali for "intellect". Players earn IQ and XP by answering questions, and Coins by working, winning and trading.
 
-| Amarka | Sharaxaad |
-|--------|-----------|
-| `?solo` | Ciyaar kaligiis — sax **+3 IQ**, qalad/waqtiga **−1 IQ** |
-| `?duel @user` | Labadu dhigaan **5 IQ**; guuleystaha **+10 IQ**; barbaro: dib u celinta dhigga |
-| `?td` | Ka dooro **Su’aal**, **Xujo** ama **Random**; su’aasha/hawshu waxay ku muuqataa qoraal cad oo bold ah |
-| `?sec @user` | U dir casuumaad private DM chat ah; fariimaha bot-ku ayuu labada qof u kala gudbiyaa, lama qoro public channel |
-| `?sec end` | Jooji private DM chat-ka (ku qor bot-ka DM) |
-| `?take` | Qabo hadiyadda si random ah ugu dhacda chat channel firfircoon (text ama VC chat); qofka ugu horreeya ayaa hela 100–300 Coins, 10–30 XP, iyo 1–3 IQ |
-| `?quiz` | Tartanka kooxda; dhibcaha laga helay waxaa lagu darayaa kayd — `?exchange` |
-| `?exchange xp` / `?exchange iq` | Badal dhibcaha tartanka (1 dhibic = 5 XP ama 1 IQ — `src/config.js`) |
-| `?shop` / `?buy` | Darajooyin lagu iibsanayo **XP** oo keliya |
-| `?profile` | IQ, XP, level, dhibcaha tartanka ee sugaya |
-| `?statistics` | Tirakoob |
-| `?top` | 15-ka ugu IQ-da sarreeya |
-| `?today` | **+5 IQ** iyo **+100 XP** (24 saac mar) |
-| `?titles` / `?settitle` | Darajooyinka |
-| `?caawin` | Liiska amarrada |
-| `?cilada [fariin]` | Soo sheeg cilad |
+## What players can do
 
-Tartan weyn (admin): `?isdiiwaangeli`, `?tartan`, `?gal`, iwm. — faylasha `src/games/tournament.js`.
+| Area | Commands |
+| --- | --- |
+| Quizzes | `?solo`, `?quiz`, `?duel @user`, `?duel 2v2` |
+| Tournaments | `?isdiiwaangeli` to sign up, `?gal` to join |
+| Other games | `?tiro` (guess the number), `?miino` (minesweeper), `?find` (find the imposter), `?sheeko` (two truths and a lie), `?td`, `?slots` |
+| Coins | `?work`, `?jeeb`, `?give`, `?rob`, `?cf`, `?rich` |
+| Banks | `?bank`, `?banks`, `?d`, `?w`, `?cb` |
+| Shop | `?shop`, `?buy`, `?open`, `?inventory`, `?equip`, `?sell` |
+| Profile | `?profile`, `?level`, `?top`, `?missions`, `?today` |
+| Private chat | `?sec @user` |
 
----
+`?help` shows the full list inside Discord.
 
-## 📁 Qaabka mashruuca
+The bot ships with 650 solo questions and 402 duel questions.
 
-```
-garaad-bot/
-├── index.js
-├── data/
-│   ├── games/         ← truth-or-dare.json
-│   ├── questions/     ← solo.json, duel.json, quiz.json, iwm.
-│   └── users.json
-└── src/
-    ├── config.js
-    ├── store.js
-    ├── commands/
-    ├── games/
-    ├── handlers/
-    └── utils/
+## Set it up
+
+You need Node.js 18.17 or newer and a bot from the [Discord Developer Portal](https://discord.com/developers/applications), with **Message Content Intent** turned on.
+
+```bash
+git clone https://github.com/usaame-haaji/garaad-bot.git
+cd garaad-bot
+npm install
+cp .env.example .env   # then add your token
+npm start
 ```
 
----
+| Variable | Needed | What it is for |
+| --- | --- | --- |
+| `TOKEN` | Yes | The Discord bot token |
+| `MONGO_URI` | No | Saves player data in MongoDB. Without it, the bot uses JSON files |
+| `BACKUP_REPO`, `BACKUP_TOKEN` | No | Backs up player data to a GitHub repository every hour. Use a **private** one |
+| `SAVER_CHANNEL_ID` | No | The channel for economy commands |
+| `PORT` | No | Opens a health check, for hosts such as Railway |
 
-## ➕ Su'aalaha: door iyo Run / Been
+Prizes, waiting times and limits are in `src/config.js`. Put your own Discord ID in `data/admin.json` to be the admin.
 
-**Door (MCQ):**
+## Add questions
+
+Questions are in `data/questions/`. There are two kinds:
 
 ```json
-{
-  "question": "Su'aal?",
-  "options": ["A", "B", "C", "D"],
-  "correct": "A"
-}
+{ "question": "Su'aal?", "options": ["A", "B", "C", "D"], "correct": "A" }
 ```
-
-**Run / Been:**
 
 ```json
-{
-  "question": "Cirka buluug yahay?",
-  "type": "tf",
-  "correct": true
-}
+{ "question": "Cirka buluug yahay?", "type": "tf", "correct": true }
 ```
 
-`correct: true` macnaheedu waa bayaankan waa **run**; `false` waa **been**.
+## How it is organised
 
----
+```
+index.js            Starts the bot, the database and the timers
+data/commands/      One file for each command
+data/questions/     The questions
+src/handlers/       Messages, buttons and scheduled jobs
+src/games/          The rules of each game
+src/economy/        Coins, banks and the market
+src/utils/          Shared helpers
+```
 
-## ⚙️ Rakibidda
+## License
 
-1. Node.js 18+
-2. `npm install`
-3. `.env` — `TOKEN=<bot token>`
-4. Discord Portal: **Message Content Intent** fur
-5. `npm start`
-
-Habaynta (prefix, dhibcaha tartanka, duel IQ, iwm.) waxay ku jiraan `src/config.js`.
-
-Kaydka cusub waxa ku jira **550 su'aalood oo xisaab ah oo Solo ah** iyo **400 su'aalood oo taxane-tiro ah oo Duel ah**. Ciyaarta `?td` waxay leedahay su'aalo iyo hawlo Af-Soomaali ah; Dare kuma jiraan xujooyin xisaabeed.
-
-`?sec @user` wuxuu tirtiraa amarka public-ka isla markiiba wuxuuna casuumaad ugu diraa qofka la xushay. Bot-ku wuxuu u baahan yahay **Manage Messages** channel-kaas iyo in labada qof ay aqbalaan DMs-ka bot-ka. Fariimaha waxaa lagu kala diraa DM-yada bot-ka; dadka kale ee server-ka kama arki karaan, laakiin tani ma aha end-to-end encryption, bot-kuna wuxuu farsameeyaa fariimaha si uu u gudbiyo. Bot restart-ku wuxuu soo afjaraa chats-ka firfircoon.
-
-Hadiyadaha `?take` waxay ku dhacaan random ahaan 15–45 daqiiqo kasta, server kasta oo chat channel-kiisu dhowaan firfircoonaa. Waxay ka muuqan karaan text channel ama chat-ka voice channel-ka. Qofka ugu horreeya ee `?take` ku qora isla channel-kaas ayaa helaya 100–300 Coins, 10–30 XP iyo 1–3 IQ. Haddii aan daqiiqad gudaheed la qaadan, hadiyaddu way dhacaysaa.
-
----
-
-*Garaad Quiz — nidaam fudud: solo, duel, quiz + exchange, dukaanka XP.*
+[ISC](LICENSE)
