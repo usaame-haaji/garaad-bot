@@ -116,8 +116,8 @@
   },
   {
     "question": "Waa maxay nooca noolaha uu yahay Libaaxu?",
-    "options": ["Dhir-daaqe", "Cunaha Hเนื้อ/Carnivore", "Sami-daaqe", "Midna ma aha"],
-    "correct": "Cunaha Hเนื้อ/Carnivore"
+    "options": ["Dhir-daaqe", "Hilib-cune (Carnivore)", "Sami-daaqe", "Midna ma aha"],
+    "correct": "Hilib-cune (Carnivore)"
   },
   {
     "question": "Qur'aanka Kariimka ah wuxuu leeyahay 114 Suradood.",
@@ -242,7 +242,7 @@
   {
     "question": "Waddanka Shiinaha waa dalka ugu dadka badan qaaradda Aasiya.",
     "type": "tf",
-    "correct": true
+    "correct": false
   },
   {
     "question": "Waa maxay xaddiga xawaaraha iftiinka adduunka vacum-ka dhexdiisa?",

@@ -4,6 +4,10 @@ Bot Discord ah oo tartan aqooneed ku qabta Af-Soomaali. Waxa uu leeyahay ciyaaro
 
 [Read in English](README.md)
 
+**[Shan su’aal bogga ku tijaabi](https://usaamehaaji.pages.dev/garaad-bot/)**
+
+![Bogga Garaad Bot, oo su’aal leh](docs/screenshot.png)
+
 ## Waxa ciyaartoydu samayn karaan
 
 | Qaybta | Amarrada |

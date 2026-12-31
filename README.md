@@ -4,6 +4,10 @@ A Discord quiz bot in Somali, with solo games, duels, team games and a coin econ
 
 [Ku akhri Af-Soomaali](README.so.md)
 
+**[Play five questions on its page](https://usaamehaaji.pages.dev/garaad-bot/)**
+
+![The page of Garaad Bot, with a quiz question](docs/screenshot.png)
+
 *Garaad* is Somali for "intellect". Players earn IQ and XP by answering questions, and Coins by working, winning and trading.
 
 ## What players can do
